@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>هنرستان انقلاب اسلامی</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f2f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      direction: rtl;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ===== هدر ===== */
+    .page-header {
+      text-align: center;
+      padding: 16px 4px 12px 4px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e6ecf5;
+    }
+    .page-header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0b1e33;
+      letter-spacing: -0.5px;
+    }
+    .page-header .subhead {
+      font-size: 1rem;
+      color: #5a6f88;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .page-header .hint {
+      font-size: 0.8rem;
+      color: #8b9bb0;
+      margin-top: 8px;
+      padding: 8px 16px;
+      background: #f5f7fb;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+    .page-header .hint span {
+      font-weight: 600;
+      color: #1a3d70;
+    }
+
+    .grade-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e6ecf5;
+    }
+
+    .grade-box-header {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a2b41;
+      text-align: center;
+      padding: 4px 0 14px 0;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #eef2f8;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .class-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 18px 10px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f1a2e;
+      transition: all 0.1s ease;
+      width: 100%;
+      text-align: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.04);
+      position: relative;
+      top: 0;
+    }
+    .class-card .icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .class-card:active {
+      top: 4px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.04);
+      transform: scale(0.97);
+    }
+
+    .class-card.network {
+      background: linear-gradient(180deg, #e8f0fe, #d4e2fa);
+      border-bottom: 3px solid #7a9fd4;
+      color: #1a3d70;
+    }
+    .class-card.network:active {
+      background: linear-gradient(180deg, #d4e2fa, #c0d4f0);
+      border-bottom-width: 1px;
+    }
+
+    .class-card.accounting {
+      background: linear-gradient(180deg, #e6f5ed, #cfe8db);
+      border-bottom: 3px solid #5cb896;
+      color: #1a4a38;
+    }
+    .class-card.accounting:active {
+      background: linear-gradient(180deg, #cfe8db, #b8ddcd);
+      border-bottom-width: 1px;
+    }
+
+    .class-card.mechanic {
+      background: linear-gradient(180deg, #f5f0e6, #e8dfcc);
+      border-bottom: 3px solid #c4ad8a;
+      color: #5b4d2b;
+    }
+    .class-card.mechanic:active {
+      background: linear-gradient(180deg, #e8dfcc, #dccfba);
+      border-bottom-width: 1px;
+    }
+
+    .class-card.graphic {
+      background: linear-gradient(180deg, #f5ecf0, #e8dce3);
+      border-bottom: 3px solid #c9a8bb;
+      color: #58354b;
+    }
+    .class-card.graphic:active {
+      background: linear-gradient(180deg, #e8dce3, #dccdd6);
+      border-bottom-width: 1px;
+    }
+
+    /* ===== باکس اطلاع‌رسانی ===== */
+    .info-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e6ecf5;
+    }
+
+    .info-box .class-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .info-box .class-card {
+      background: linear-gradient(180deg, #e8e0f5, #d5c8ed);
+      border-bottom: 3px solid #a990d4;
+      color: #3d2a5c;
+      padding: 18px 14px;
+      font-size: 1rem;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.03);
+    }
+    .info-box .class-card:active {
+      background: linear-gradient(180deg, #d5c8ed, #c2b0e3);
+      border-bottom-width: 1px;
+      top: 4px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.03);
+    }
+    .info-box .class-card .icon {
+      font-size: 1.2rem;
+    }
+
+    .info-box .class-card.phone {
+      background: linear-gradient(180deg, #e0f5ec, #c8e8da);
+      border-bottom: 3px solid #5cb896;
+      color: #1a4a38;
+    }
+    .info-box .class-card.phone:active {
+      background: linear-gradient(180deg, #c8e8da, #b0ddcc);
+      border-bottom-width: 1px;
+    }
+
+    /* ===== چیدمان‌های خاص با کلاس اختصاصی (جایگزین nth-child) ===== */
+
+    /* پایه یازدهم: فتوگرافیک در ردیف دوم، ستون اول */
+    .grade-11 .class-card.graphic {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    /* پایه دوازدهم: شبکه ب در ردیف دوم، ستون اول */
+    .grade-12 .class-card.network:last-of-type {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+    }
+
+    /* ===== باکس روبیکا: یک‌ستونه و تمام‌عرض ===== */
+    .rubika-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .rubika-grid .class-card {
+      padding: 15px 14px;
+      font-size: 0.95rem;
+      justify-content: flex-start;
+      padding-right: 18px;
+    }
+
+    @media (max-width: 440px) {
+      .container { gap: 14px; }
+      .page-header { padding: 14px 4px 10px 4px; }
+      .page-header h1 { font-size: 1.5rem; }
+      .page-header .subhead { font-size: 0.9rem; }
+      .page-header .hint { font-size: 0.75rem; padding: 6px 12px; }
+      .grade-box { padding: 14px 12px 18px; border-radius: 16px; }
+      .grade-box-header { font-size: 1rem; }
+      .class-card { padding: 15px 6px; font-size: 0.85rem; border-radius: 14px; gap: 6px; }
+      .class-card .icon { font-size: 1rem; }
+      .class-grid { gap: 10px; }
+      .info-box { padding: 14px 12px 18px; border-radius: 16px; }
+      .info-box .class-card { padding: 15px 12px; font-size: 0.9rem; }
+      .rubika-grid .class-card { padding: 13px 12px; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 370px) {
+      .class-card { padding: 13px 4px; font-size: 0.8rem; }
+      .class-card .icon { font-size: 0.9rem; }
+      .info-box .class-card { padding: 13px 10px; font-size: 0.85rem; }
+      .rubika-grid .class-card { padding: 12px 10px; font-size: 0.8rem; }
+    }
+
+    .footer-note {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: #8b9bb0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+
+    <!-- ===== گروه‌های درسی روبیکا (به انتهای صفحه منتقل شد) ===== -->
+    <div class="grade-box">
+	  <div class="grade-box-header">🎓 گروه‌های درسی روبیکا</div>
+	  <div class="class-grid">
+		<a href="https://rubika.ir/joing/BCBIEBCBG0TJEZFMSIGJHYKMJEDLNEAT" target="_blank" class="class-card network">
+		  <span class="icon">🎨</span>
+		  کاربری امور گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDEA0DCEPMUZJGULQWRVFPSFBMU" target="_blank" class="class-card network">
+		  <span class="icon">🤝</span>
+		  اخلاق حرفه‌ای
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🌍</span>
+		  انسان و محیط زیست
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🖌️</span>
+		  دانش فنی پایه - رشته گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">♻️</span>
+		  الزامات محیط کار - رشته گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🔧</span>
+		  الزامات محیط کار - رشته مکانیک
+		</a>
+	  </div>
+	</div>
+	
+    <!-- ===== هدر ===== -->
+    <div class="page-header">
+      <h1>🏫 هنرستان انقلاب اسلامی</h1>
+      <div class="subhead">عضویت در گروه‌های مدرسه</div>
+      <div class="subhead">این گروه‌ها مختص اولیا می‌باشد</div>
+      <div class="hint">
+        📌 جهت عضویت در گروه‌های ایتا، پس از انتخاب کلاس و باز شدن پیام‌رسان، گزینه <span>عضویت در گروه</span> را انتخاب کنید. گروه‌های روبیکا در انتهای صفحه قرار دارند.
+      </div>
+    </div>
+
+    <!-- پایه دهم -->
+    <div class="grade-box grade-10">
+      <div class="grade-box-header">پایه دهم</div>
+      <div class="class-grid">
+        <a href="https://eitaa.com/joinchat/2679441117C8500f02edf" target="_blank" class="class-card network"><span class="icon">🌐</span> دهم شبکه</a>
+        <a href="https://eitaa.com/joinchat/2719418077C2a713a0fb1" target="_blank" class="class-card accounting"><span class="icon">📊</span> دهم حسابداری</a>
+        <a href="https://eitaa.com/joinchat/2743666397Cc68783d4dc" target="_blank" class="class-card mechanic"><span class="icon">⚙️</span> دهم مکانیک</a>
+        <a href="https://eitaa.com/joinchat/2760509149C26455c1562" target="_blank" class="class-card graphic"><span class="icon">🎨</span> دهم گرافیک</a>
+      </div>
+    </div>
+
+    <!-- پایه یازدهم -->
+    <div class="grade-box grade-11">
+      <div class="grade-box-header">پایه یازدهم</div>
+      <div class="class-grid">
+        <a href="https://eitaa.com/joinchat/2849048285C40f2481567" target="_blank" class="class-card network"><span class="icon">🌐</span> یازدهم شبکه</a>
+        <a href="https://eitaa.com/joinchat/2854094557Cf272733969" target="_blank" class="class-card accounting"><span class="icon">📊</span> یازدهم حسابداری</a>
+        <a href="https://eitaa.com/joinchat/2863400669C20d5a1636c" target="_blank" class="class-card graphic"><span class="icon">🖼️</span> یازدهم فتوگرافیک</a>
+      </div>
+    </div>
+
+    <!-- پایه دوازدهم -->
+    <div class="grade-box grade-12">
+      <div class="grade-box-header">پایه دوازدهم</div>
+      <div class="class-grid">
+        <a href="https://eitaa.com/joinchat/3063547613Cd9e3449309" target="_blank" class="class-card network"><span class="icon">🌐</span> دوازدهم شبکه الف</a>
+        <a href="https://eitaa.com/joinchat/2878277341Ca9967d5999" target="_blank" class="class-card accounting"><span class="icon">📊</span> دوازدهم حسابداری</a>
+        <a href="https://eitaa.com/joinchat/3068200669C12ecae32ad" target="_blank" class="class-card network"><span class="icon">🌐</span> دوازدهم شبکه ب</a>
+      </div>
+    </div>
+
+    <!-- باکس اطلاع‌رسانی -->
+    <div class="info-box">
+      <div class="grade-box-header">📢 کانال اطلاع‌رسانی</div>
+      <div class="class-grid">
+        <a href="https://eitaa.com/enghelab_edu" target="_blank" class="class-card"><span class="icon">📣</span> هنرستان انقلاب اسلامی</a>
+        <a href="sms:09902667643" class="class-card phone"><span class="icon">📱</span> 09902667643</a>
+      </div>
+    </div>
+
+
+    <div class="footer-note">✦ هر رشته با رنگ مخصوص ✦</div>
+  </div>
+</body>
+</html>
