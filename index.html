@@ -203,40 +203,31 @@
       border-bottom-width: 1px;
     }
 
-    /* ===== چیدمان‌های خاص ===== */
+    /* ===== چیدمان‌های خاص با کلاس اختصاصی (جایگزین nth-child) ===== */
 
-    .grade-box:nth-child(3) .class-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-    }
-    .grade-box:nth-child(3) .class-card.network {
-      grid-column: 1 / 2;
-      grid-row: 1 / 2;
-    }
-    .grade-box:nth-child(3) .class-card.accounting {
-      grid-column: 2 / 3;
-      grid-row: 1 / 2;
-    }
-    .grade-box:nth-child(3) .class-card.graphic {
+    /* پایه یازدهم: فتوگرافیک در ردیف دوم، ستون اول */
+    .grade-11 .class-card.graphic {
       grid-column: 1 / 2;
       grid-row: 2 / 3;
     }
 
-    .grade-box:nth-child(4) .class-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-    }
-    .grade-box:nth-child(4) .class-card.network:first-of-type {
-      grid-column: 1 / 2;
-      grid-row: 1 / 2;
-    }
-    .grade-box:nth-child(4) .class-card.accounting {
-      grid-column: 2 / 3;
-      grid-row: 1 / 2;
-    }
-    .grade-box:nth-child(4) .class-card.network:last-of-type {
+    /* پایه دوازدهم: شبکه ب در ردیف دوم، ستون اول */
+    .grade-12 .class-card.network:last-of-type {
       grid-column: 1 / 2;
       grid-row: 2 / 3;
+    }
+
+    /* ===== باکس روبیکا: یک‌ستونه و تمام‌عرض ===== */
+    .rubika-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .rubika-grid .class-card {
+      padding: 15px 14px;
+      font-size: 0.95rem;
+      justify-content: flex-start;
+      padding-right: 18px;
     }
 
     @media (max-width: 440px) {
@@ -252,12 +243,14 @@
       .class-grid { gap: 10px; }
       .info-box { padding: 14px 12px 18px; border-radius: 16px; }
       .info-box .class-card { padding: 15px 12px; font-size: 0.9rem; }
+      .rubika-grid .class-card { padding: 13px 12px; font-size: 0.85rem; }
     }
 
     @media (max-width: 370px) {
       .class-card { padding: 13px 4px; font-size: 0.8rem; }
       .class-card .icon { font-size: 0.9rem; }
       .info-box .class-card { padding: 13px 10px; font-size: 0.85rem; }
+      .rubika-grid .class-card { padding: 12px 10px; font-size: 0.8rem; }
     }
 
     .footer-note {
@@ -272,72 +265,53 @@
   <div class="container">
 
 
-
+    <!-- ===== گروه‌های درسی روبیکا (به انتهای صفحه منتقل شد) ===== -->
     <div class="grade-box">
-      <div class="grade-box-header">گروه های درسی پیام رسان روبیکا </div>
-      <div class="class-grid">
-        <a href="https://rubika.ir/joing/BCBEDEFFH0XXGOLHJIOLMXIUVEIIQSOG" target="_blank" class="class-card mechanic"><span class="icon">
-            ⚙️
-            </span>
-           الزامات محیط کار - رشته مکانیک  
-        </a>
-        
-        <a href="https://rubika.ir/joing/BCBEDEFFH0XXGOLHJIOLMXIUVEIIQSOG" target="_blank" class="class-card graphic"><span class="icon">
-            🎨
-            </span>
-            الزامات محیط کار - رشته گرافیک  
-        </a>
-        
-        <a href="https://rubika.ir/joing/BCBEDEEFD0KGMXBDRVCXVXXJAEJAAAJE" target="_blank" class="class-card graphic"><span class="icon">
-            🎨
-            </span>
-            دانش فنی پایه - رشته گرافیک  
-        </a>
-        <a href="https://rubika.ir/joing/BCBIEBCBG0TJEZFMSIGJHYKMJEDLNEAT" target="_blank" class="class-card graphic"><span class="icon">
-            🎨
-            </span>
-            کاربری امور گرافیک  
-        </a>
-        <a href="https://rubika.ir/joing/BCBHJBDEA0DCEPMUZJGULQWRVFPSFBMU" target="_blank" class="class-card graphic"><span class="icon">
-            
-            </span>
-            اخلاق حرفه ای   
-        </a>
-        
-        <a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card graphic"><span class="icon">
-            
-            </span>
-            انسان و محیط زیست  
-        </a>
-        
-        <a href="https://rubika.ir/joing/BCBDICJDJ0XFAXNCVRTZRCYXYQFWRDXN" target="_blank" class="class-card graphic"><span class="icon">
-            
-            </span>
-            سلامت و بهداشت  
-        </a>
-        
-      </div>
-    </div>
-    
-    
-        <!-- ===== هدر ===== -->
+	  <div class="grade-box-header">🎓 گروه‌های درسی روبیکا</div>
+	  <div class="class-grid">
+		<a href="https://rubika.ir/joing/BCBIEBCBG0TJEZFMSIGJHYKMJEDLNEAT" target="_blank" class="class-card network">
+		  <span class="icon">🎨</span>
+		  کاربری امور گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDEA0DCEPMUZJGULQWRVFPSFBMU" target="_blank" class="class-card network">
+		  <span class="icon">🤝</span>
+		  اخلاق حرفه‌ای
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🌍</span>
+		  انسان و محیط زیست
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🖌️</span>
+		  دانش فنی پایه - رشته گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">♻️</span>
+		  الزامات محیط کار - رشته گرافیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBHJBDJC0CNSPWZJRBEFXFCSNNDONZB" target="_blank" class="class-card network">
+		  <span class="icon">🔧</span>
+		  الزامات محیط کار - رشته مکانیک
+		</a>
+		<a href="https://rubika.ir/joing/BCBDICJDJ0XFAXNCVRTZRCYXYQFWRDXN" target="_blank" class="class-card network">
+		  <span class="icon">👨‍⚕️</span>
+		  سلامت و بهداشت
+		</a>
+	  </div>
+	</div>
+	https://rubika.ir/joing/BCBDICJDJ0XFAXNCVRTZRCYXYQFWRDXN
+    <!-- ===== هدر ===== -->
     <div class="page-header">
       <h1>🏫 هنرستان انقلاب اسلامی</h1>
-      <div class="subhead">
-          عضویت در گروه های اولیا دانش آموزان
-    <br>
-    این گروه ها مختص اولیا می باشد.
-    </div>
+      <div class="subhead">عضویت در گروه‌های مدرسه</div>
+      <div class="subhead">این گروه‌ها مختص اولیا می‌باشد</div>
       <div class="hint">
-        📌 جهت عضویت در گروه‌ها، پس از انتخاب کلاس و باز شدن پیام‌رسان ایتا،
-	<br>
-	 گزینه <span>پیوستن به گروه</span> را انتخاب کنید.
+        📌 جهت عضویت در گروه‌های ایتا، پس از انتخاب کلاس و باز شدن پیام‌رسان، گزینه <span>عضویت در گروه</span> را انتخاب کنید. گروه‌های روبیکا در انتهای صفحه قرار دارند.
       </div>
     </div>
 
-
     <!-- پایه دهم -->
-    <div class="grade-box">
+    <div class="grade-box grade-10">
       <div class="grade-box-header">پایه دهم</div>
       <div class="class-grid">
         <a href="https://eitaa.com/joinchat/2679441117C8500f02edf" target="_blank" class="class-card network"><span class="icon">🌐</span> دهم شبکه</a>
@@ -348,22 +322,22 @@
     </div>
 
     <!-- پایه یازدهم -->
-    <div class="grade-box">
+    <div class="grade-box grade-11">
       <div class="grade-box-header">پایه یازدهم</div>
       <div class="class-grid">
-        <a href="https://eitaa.com/joinchat/2849048285C40f2481567" target="_blank" class="class-card network" style="grid-column: 1 / 2; grid-row: 1 / 2;"><span class="icon">🌐</span> یازدهم شبکه</a>
-        <a href="https://eitaa.com/joinchat/2854094557Cf272733969" target="_blank" class="class-card accounting" style="grid-column: 2 / 3; grid-row: 1 / 2;"><span class="icon">📊</span> یازدهم حسابداری</a>
-        <a href="https://eitaa.com/joinchat/2863400669C20d5a1636c" target="_blank" class="class-card graphic" style="grid-column: 1 / 2; grid-row: 2 / 3;"><span class="icon">🖼️</span> یازدهم فتوگرافیک</a>
+        <a href="https://eitaa.com/joinchat/2849048285C40f2481567" target="_blank" class="class-card network"><span class="icon">🌐</span> یازدهم شبکه</a>
+        <a href="https://eitaa.com/joinchat/2854094557Cf272733969" target="_blank" class="class-card accounting"><span class="icon">📊</span> یازدهم حسابداری</a>
+        <a href="https://eitaa.com/joinchat/2863400669C20d5a1636c" target="_blank" class="class-card graphic"><span class="icon">🖼️</span> یازدهم فتوگرافیک</a>
       </div>
     </div>
 
     <!-- پایه دوازدهم -->
-    <div class="grade-box">
+    <div class="grade-box grade-12">
       <div class="grade-box-header">پایه دوازدهم</div>
       <div class="class-grid">
-        <a href="https://eitaa.com/joinchat/3063547613Cd9e3449309" target="_blank" class="class-card network" style="grid-column: 1 / 2; grid-row: 1 / 2;"><span class="icon">🌐</span> دوازدهم شبکه الف</a>
-        <a href="https://eitaa.com/joinchat/2878277341Ca9967d5999" target="_blank" class="class-card accounting" style="grid-column: 2 / 3; grid-row: 1 / 2;"><span class="icon">📊</span> دوازدهم حسابداری</a>
-        <a href="https://eitaa.com/joinchat/3068200669C12ecae32ad" target="_blank" class="class-card network" style="grid-column: 1 / 2; grid-row: 2 / 3;"><span class="icon">🌐</span> دوازدهم شبکه ب</a>
+        <a href="https://eitaa.com/joinchat/3063547613Cd9e3449309" target="_blank" class="class-card network"><span class="icon">🌐</span> دوازدهم شبکه الف</a>
+        <a href="https://eitaa.com/joinchat/2878277341Ca9967d5999" target="_blank" class="class-card accounting"><span class="icon">📊</span> دوازدهم حسابداری</a>
+        <a href="https://eitaa.com/joinchat/3068200669C12ecae32ad" target="_blank" class="class-card network"><span class="icon">🌐</span> دوازدهم شبکه ب</a>
       </div>
     </div>
 
@@ -376,7 +350,8 @@
       </div>
     </div>
 
-    <div class="footer-note"></div>
+
+   
   </div>
 </body>
 </html>
